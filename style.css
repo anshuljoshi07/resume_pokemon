@@ -1,0 +1,750 @@
+/* ============================================================
+   Pokémon Resume — pixel-art styling
+   ============================================================ */
+:root {
+  --bg-1: #0b132b;
+  --bg-2: #1c2541;
+  --panel: #ffffff;
+  --panel-dark: #2a2a3d;
+  --ink: #1a1a2e;
+  --accent: #ffcb05;   /* Pokémon yellow */
+  --accent-2: #3b4cca; /* Pokémon blue   */
+  --red: #ff1c1c;      /* Pokéball red   */
+  --grass: #58c452;
+  --grass-dark: #2e8b3d;
+  --sky: #87ceeb;
+  --border: #1a1a2e;
+  --hp-green: #5fdb5f;
+  --hp-yellow: #ffd23f;
+  --hp-red: #ff5c5c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'VT323', monospace;
+  background:
+    radial-gradient(ellipse at top, #3b4cca 0%, #0b132b 60%, #000 100%);
+  color: var(--panel);
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- Game shell ---------- */
+#game {
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 4px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--border), 0 8px 24px rgba(0,0,0,.45);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+}
+.hud-right { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+.trainer-name { letter-spacing: 1px; }
+.badge-strip {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+}
+.badge {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #ddd;
+  border: 2px solid #777;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  transition: transform .25s, filter .25s;
+  filter: grayscale(1) opacity(.4);
+}
+.badge.earned {
+  filter: none;
+  transform: scale(1.05);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ---------- Pixel button ---------- */
+.pixel-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--ink);
+  border: 3px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform .08s, box-shadow .08s, background .15s;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-block;
+}
+.pixel-btn:hover { background: #ffd84a; }
+.pixel-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+.pixel-btn.ghost { background: #fff; }
+.pixel-btn.small { font-size: 9px; padding: 6px 10px; }
+
+/* ---------- Screens ---------- */
+.screen {
+  display: none;
+  animation: fadein .35s ease-out;
+}
+.screen.active { display: block; }
+@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Title screen (Gen-1 Game Boy / Pokémon Red style) ---------- */
+#titleScreen .title-content {
+  position: relative;
+  overflow: hidden;
+  background: #2e84d2; /* classic Pokémon Blue title-screen sky */
+  border: 4px solid var(--border);
+  border-radius: 10px;
+  padding: 60px 24px 28px;
+  text-align: center;
+  box-shadow: 0 6px 0 var(--border);
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Featured Pokémon — subtle bobbing silhouette */
+.featured-mon {
+  width: 220px;
+  image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,.4));
+  animation: bob 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Logo block — Pokémon Red/Blue style stacked logo */
+.logo-block {
+  position: relative;
+  z-index: 2;
+  margin-top: -10px;
+}
+.logo-tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--border);
+  margin-bottom: 8px;
+}
+.logo-main {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 48px;
+  letter-spacing: 6px;
+  color: var(--accent);
+  text-shadow:
+    3px 3px 0 var(--accent-2),
+    5px 5px 0 var(--border);
+  margin: 0;
+  line-height: 1;
+}
+.logo-version {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #fff;
+  margin-top: 10px;
+  opacity: .85;
+}
+
+/* Press Start CTA — minimal Gen-1 dialog look */
+.press-start-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--border);
+  background: #fff;
+  border: 3px solid var(--border);
+  border-radius: 4px;
+  padding: 12px 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--border);
+  animation: blink 1.1s steps(2, start) infinite;
+  z-index: 2;
+}
+.press-start-btn:hover { background: var(--accent); animation: none; }
+.press-start-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+/* Footer credit row */
+.title-footer {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,.75);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Subtle CRT scanlines overlay */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0,0,0,0) 0,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,.06) 2px,
+    rgba(0,0,0,.06) 3px
+  );
+  border-radius: 6px;
+}
+.title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 28px;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--accent-2), 6px 6px 0 var(--border);
+  margin-bottom: 16px;
+}
+.title .accent { color: #fff; }
+.subtitle {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #cbd5e1;
+}
+/* (legacy .ash-sprite-large styles consolidated into the title-screen block below) */
+@keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-6px);} }
+.hint {
+  margin-top: 18px;
+  font-size: 18px;
+  color: #a0aec0;
+}
+
+/* ---------- Battle scene ---------- */
+.battle-scene {
+  position: relative;
+  background:
+    linear-gradient(180deg, var(--sky) 0%, var(--sky) 55%, var(--grass) 55%, var(--grass-dark) 100%);
+  border: 4px solid var(--border);
+  border-radius: 10px;
+  min-height: 540px;
+  padding: 16px;
+  box-shadow: 0 6px 0 var(--border);
+  overflow: hidden;
+}
+.route-banner {
+  position: absolute;
+  top: 12px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  color: var(--ink);
+  border: 3px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 0 var(--border);
+  z-index: 3;
+}
+
+.enemy-area {
+  position: absolute;
+  top: 70px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 2;
+}
+.enemy-info {
+  background: var(--panel);
+  color: var(--ink);
+  border: 3px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-width: 200px;
+  font-family: 'Press Start 2P', monospace;
+  margin-bottom: 8px;
+  box-shadow: 0 3px 0 var(--border);
+}
+.enemy-name { font-size: 12px; letter-spacing: 1px; }
+.hp-bar {
+  margin-top: 6px;
+  height: 8px;
+  background: #555;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.hp-fill {
+  height: 100%;
+  background: var(--hp-green);
+  width: 100%;
+  transition: width .4s ease, background .4s;
+}
+.hp-label { font-size: 9px; margin-top: 4px; text-align: right; }
+
+.enemy-sprite {
+  width: 180px;
+  height: 180px;
+  image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,.35));
+  animation: bob 1.6s ease-in-out infinite;
+  transition: opacity .3s, transform .4s;
+}
+.enemy-sprite.captured {
+  opacity: 0;
+  transform: scale(.2) rotate(20deg);
+}
+
+.player-area {
+  position: absolute;
+  bottom: 160px;
+  left: 40px;
+  z-index: 2;
+}
+.ash-trainer {
+  width: 130px;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,.4));
+  transform: scale(2);
+  transform-origin: bottom left;
+}
+.pikachu-side {
+  position: absolute;
+  bottom: 0;
+  left: 130px;
+  width: 60px;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,.4));
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+/* (.title-duo / .ash-title legacy styles overridden in the title-screen block below) */
+
+.dialog-box {
+  position: absolute;
+  left: 16px; right: 16px; bottom: 16px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 4px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  box-shadow: 0 4px 0 var(--border);
+  z-index: 4;
+}
+#dialogText {
+  font-size: 22px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.dialog-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Pokéball animation ---------- */
+.ball-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.pokeball {
+  position: absolute;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, var(--red) 0 47%, #000 47% 53%, #fff 53% 100%);
+  border: 3px solid #000;
+  box-shadow: inset 0 0 0 4px transparent, 0 4px 6px rgba(0,0,0,.4);
+}
+.pokeball::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 50%;
+}
+@keyframes throwBall {
+  0%   { left: 160px; top: 380px; transform: rotate(0deg); }
+  60%  { left: 60%;   top: 80px;  transform: rotate(720deg);}
+  100% { left: 70%;   top: 170px; transform: rotate(1080deg);}
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(15deg); }
+}
+@keyframes burst {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+.pokeball.thrown { animation: throwBall .9s ease-out forwards; }
+.pokeball.wiggling { animation: wiggle .3s ease-in-out 3; }
+.pokeball.burst { animation: burst .5s ease-out forwards; }
+
+/* Capture flash */
+.flash {
+  position: absolute; inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.flash.on { animation: flashAnim .6s ease-out forwards; }
+@keyframes flashAnim {
+  0% { opacity: 0; }
+  30% { opacity: .95; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+.modal.hidden { display: none; }
+.modal-card {
+  width: min(820px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--panel);
+  color: var(--ink);
+  border: 4px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 0 var(--border);
+  animation: pop .35s cubic-bezier(.18,.89,.32,1.28);
+}
+@keyframes pop { from { transform: scale(.6); opacity: 0;} to { transform: scale(1); opacity: 1;} }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px;
+  background: var(--accent);
+  border-bottom: 4px solid var(--border);
+}
+.caught-tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.caught-tag.red { color: #fff; background: var(--red); padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); }
+.modal-body { padding: 20px 24px; font-size: 20px; line-height: 1.45; }
+.modal-footer {
+  padding: 14px 18px;
+  display: flex; justify-content: flex-end; gap: 10px;
+  border-top: 4px solid var(--border);
+  background: #f8f8f8;
+}
+
+.exp-card { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; }
+.exp-card .sprite-col {
+  text-align: center;
+  background: linear-gradient(180deg, #e0f7ff, #cfe9f7);
+  border: 3px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 8px;
+}
+.exp-card .sprite-col img { width: 140px; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.3)); }
+.exp-card .sprite-col .poke-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+.exp-card .sprite-col .poke-type {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+.exp-header { border-bottom: 2px dashed #c0c0c0; padding-bottom: 10px; margin-bottom: 10px; }
+.exp-role {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--accent-2);
+}
+.exp-company { font-size: 22px; font-weight: bold; margin-top: 4px; }
+.exp-meta { font-size: 16px; color: #555; margin-top: 4px; }
+
+.tool-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.tool-chips .chip {
+  background: var(--accent-2); color: #fff;
+  border: 2px solid var(--border);
+  padding: 4px 8px; border-radius: 4px;
+  font-size: 14px;
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: .5px;
+}
+
+.exp-bullets { list-style: none; padding: 0; margin-top: 8px; }
+.exp-bullets li {
+  position: relative;
+  padding: 6px 0 6px 24px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.exp-bullets li::before {
+  content: "▸";
+  position: absolute; left: 4px; top: 6px;
+  color: var(--red);
+  font-weight: bold;
+}
+
+/* ---------- Pokédex grid ---------- */
+.pokedex-card { width: min(900px, 100%); }
+.pokedex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  padding: 20px;
+}
+.dex-entry {
+  background: #f4f4f8;
+  border: 3px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--border);
+  transition: transform .2s;
+}
+.dex-entry:hover { transform: translateY(-3px); }
+.dex-entry img { width: 80px; image-rendering: pixelated; }
+.dex-entry.locked { filter: grayscale(1) brightness(.5); opacity: .6; }
+.dex-entry .dex-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px; color: #888;
+}
+.dex-entry .dex-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px; margin-top: 4px;
+  color: var(--ink);
+}
+
+/* ---------- Victory ---------- */
+#victoryScreen .victory-content {
+  text-align: center;
+  padding: 60px 24px;
+  background:
+    radial-gradient(circle at center, #ffdf6e 0%, #ffcb05 40%, #b88c00 100%);
+  color: var(--ink);
+  border: 4px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 0 var(--border);
+}
+.trophy { font-size: 96px; margin: 20px 0; animation: bob 1.5s ease-in-out infinite; }
+.champion-text { font-size: 22px; max-width: 600px; margin: 0 auto 30px; line-height: 1.5; }
+.cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Honors / Champion's Hall ---------- */
+#honorsScreen .honors-content {
+  background:
+    radial-gradient(circle at top, #ffe97a 0%, #ffcb05 50%, #b88c00 100%);
+  color: var(--ink);
+  border: 4px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 28px;
+  box-shadow: 0 6px 0 var(--border);
+  text-align: center;
+}
+#honorsScreen .title {
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--border);
+}
+#honorsScreen .subtitle {
+  color: var(--ink);
+  font-weight: bold;
+}
+.ceremony {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px;
+  margin: 30px 0 10px;
+  flex-wrap: wrap;
+}
+.ceremony-actor { text-align: center; }
+.ceremony-img {
+  width: 130px;
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,.35));
+}
+.ceremony-img.bob { animation: bob 1.3s ease-in-out infinite; }
+.ceremony-img-emoji { font-size: 88px; line-height: 1; }
+.ceremony-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  margin-top: 6px;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+.ceremony-trophy {
+  font-size: 72px;
+  animation: trophyGlow 1.5s ease-in-out infinite alternate;
+}
+@keyframes trophyGlow {
+  from { filter: drop-shadow(0 0 6px #fff8b0); transform: scale(1); }
+  to   { filter: drop-shadow(0 0 20px #fff8b0); transform: scale(1.08); }
+}
+.ceremony-caption {
+  font-size: 22px;
+  font-style: italic;
+  max-width: 680px;
+  margin: 8px auto 30px;
+  line-height: 1.4;
+}
+
+.section-heading {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin: 30px 0 18px;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 #fff8b0;
+}
+
+.honors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+.honor-card {
+  background: rgba(255,255,255,.92);
+  border: 3px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 0 var(--border);
+  font-size: 17px;
+  line-height: 1.35;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.honor-card .honor-icon { font-size: 26px; flex-shrink: 0; }
+.honor-card .honor-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--accent-2);
+  letter-spacing: .5px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Evolution */
+.evo-instr { font-size: 19px; margin-bottom: 14px; }
+.evolution-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  padding: 30px 0 10px;
+  min-height: 240px;
+}
+.evo-sprite {
+  width: 200px;
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,.3));
+  transition: filter .4s, transform .4s;
+}
+.evo-sprite.evolving {
+  animation: evoFlash 2.4s ease-in-out forwards;
+}
+@keyframes evoFlash {
+  0%   { filter: brightness(1); transform: scale(1); }
+  20%  { filter: brightness(3) saturate(0); transform: scale(.9); }
+  40%  { filter: brightness(.2) saturate(0); transform: scale(1.05); }
+  60%  { filter: brightness(3) saturate(0); transform: scale(.95); }
+  80%  { filter: brightness(.5) saturate(0); transform: scale(1.1); }
+  100% { filter: brightness(1) saturate(1); transform: scale(1); }
+}
+.thunder-stone {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  animation: floatStone 1.8s ease-in-out infinite;
+  transition: transform .15s;
+}
+.stone-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #fff7a8 0%, #ffd23f 35%, #f59500 80%, #a35400 100%);
+  border: 4px solid #4a2c00;
+  box-shadow:
+    0 0 18px #fff066,
+    0 0 32px #ffcb05,
+    inset 0 -8px 14px rgba(0,0,0,.25);
+}
+.bolt {
+  font-size: 44px;
+  color: #4a2c00;
+  text-shadow: 2px 2px 0 #fff066;
+  filter: drop-shadow(0 0 4px #fff066);
+}
+.thunder-stone:hover { transform: scale(1.12) rotate(-6deg); }
+.thunder-stone:active { transform: scale(.95); }
+.thunder-stone.used { opacity: .3; pointer-events: none; animation: none; }
+@keyframes floatStone {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.evo-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* Sparkles overlay for evolution */
+.spark {
+  position: absolute;
+  width: 8px; height: 8px;
+  background: #fff066;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #fff;
+  pointer-events: none;
+  animation: sparkle 1.6s ease-out forwards;
+}
+@keyframes sparkle {
+  0% { transform: translate(0,0) scale(0); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .title { font-size: 20px; }
+  .enemy-area { right: 12px; top: 60px; }
+  .enemy-sprite { width: 130px; height: 130px; }
+  .player-area { bottom: 180px; left: 12px; }
+  .ash-sprite-back { width: 90px; }
+  #dialogText { font-size: 18px; }
+  .exp-card { grid-template-columns: 1fr; }
+  .hud { grid-template-columns: 1fr; text-align: center; }
+  .hud-right { justify-content: center; }
+}

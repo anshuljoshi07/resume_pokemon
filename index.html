@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anshul's Pokémon Resume — Gotta Catch 'Em All</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game">
+    <!-- HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <span class="trainer-name">TRAINER: ANSHUL</span>
+      </div>
+      <div class="hud-center">
+        <div class="badge-strip" id="badgeStrip"></div>
+      </div>
+      <div class="hud-right">
+        <span>POKÉDEX: <span id="caughtCount">0</span>/<span id="totalCount">9</span></span>
+        <button id="pokedexBtn" class="pixel-btn small">POKÉDEX</button>
+        <a id="resumeBtn" class="pixel-btn small ghost" href="resume.pdf" target="_blank" title="Open Anshul's resume PDF">📄 RESUME</a>
+        <a id="contactBtn" class="pixel-btn small" href="mailto:anshuljoshipratik@gmail.com?subject=Caught%20you%20on%20your%20Pok%C3%A9mon%20resume!" title="Email Anshul">✉ CONTACT HIM</a>
+        <button id="muteBtn" class="pixel-btn small ghost" title="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Title Screen (Gen-1 style) -->
+    <section id="titleScreen" class="screen active">
+      <div class="title-content">
+        <!-- Featured Pokémon silhouette behind the logo -->
+        <img class="featured-mon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard"/>
+
+        <!-- Logo block -->
+        <div class="logo-block">
+          <div class="logo-tag">ANSHUL'S</div>
+          <h1 class="logo-main">RÉSUMÉ</h1>
+          <div class="logo-version">VERSION · TRAINER EDITION</div>
+        </div>
+
+        <!-- Press Start CTA -->
+        <button id="startBtn" class="press-start-btn">PRESS START</button>
+
+        <!-- Footer credit -->
+        <div class="title-footer">
+          <span>©2026 ANSHUL JOSHI</span>
+          <span>·</span>
+          <span>A POKÉMON-INSPIRED CV</span>
+        </div>
+
+        <!-- Scanline overlay -->
+        <div class="scanlines"></div>
+      </div>
+    </section>
+
+    <!-- Battle / Encounter Screen -->
+    <section id="battleScreen" class="screen">
+      <div class="battle-scene">
+        <div class="route-banner" id="routeBanner">ROUTE 1 — AMERICAN EXPRESS HQ</div>
+
+        <div class="enemy-area">
+          <div class="enemy-info">
+            <div class="enemy-name" id="enemyName">CHARIZARD</div>
+            <div class="hp-bar"><div class="hp-fill" id="enemyHpFill"></div></div>
+            <div class="hp-label">HP <span id="enemyHpText">100/100</span></div>
+          </div>
+          <img id="enemySprite" class="enemy-sprite" alt="wild pokemon"/>
+        </div>
+
+        <div class="player-area">
+          <img id="ashSprite" class="ash-trainer" src="https://play.pokemonshowdown.com/sprites/trainers/ash.png" alt="Ash Ketchum"/>
+          <img class="pikachu-side" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/25.png" alt="Pikachu"/>
+        </div>
+
+        <div class="dialog-box" id="dialogBox">
+          <p id="dialogText">A wild CHARIZARD appeared! It represents Anshul's role at American Express.</p>
+          <div class="dialog-actions" id="dialogActions">
+            <button class="pixel-btn" id="throwBallBtn">🔴 THROW POKÉBALL</button>
+            <button class="pixel-btn ghost" id="inspectBtn">👁 INSPECT</button>
+          </div>
+        </div>
+
+        <!-- Pokéball animation layer -->
+        <div class="ball-layer" id="ballLayer"></div>
+      </div>
+    </section>
+
+    <!-- Capture / Experience Modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span class="caught-tag">✨ CAUGHT!</span>
+          <button id="closeModal" class="pixel-btn small ghost">CLOSE ✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+          <button id="nextRouteBtn" class="pixel-btn">▶ CONTINUE JOURNEY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pokédex Modal with resume CTA -->
+    <div id="resumeNote" class="hidden"></div>
+    <div id="pokedexModal" class="modal hidden">
+      <div class="modal-card pokedex-card">
+        <div class="modal-header">
+          <span class="caught-tag red">📕 POKÉDEX</span>
+          <button id="closePokedex" class="pixel-btn small ghost">CLOSE ✕</button>
+        </div>
+        <div class="pokedex-grid" id="pokedexGrid"></div>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <section id="victoryScreen" class="screen">
+      <div class="victory-content">
+        <h1 class="title">🏆 POKÉMON MASTER!</h1>
+        <p class="subtitle">You've caught every experience in Anshul's career.</p>
+        <div class="trophy">🏅</div>
+        <p class="champion-text">
+          From building voice AI at American Express to co-founding a foundation that's impacted 500+ children —
+          every Pokémon tells a story.
+        </p>
+        <div class="cta-row">
+          <button id="toHonorsBtn" class="pixel-btn">▶ ENTER CHAMPION'S HALL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honors / Champion's Hall Screen -->
+    <section id="honorsScreen" class="screen">
+      <div class="honors-content">
+        <h1 class="title">🏛 CHAMPION'S HALL OF FAME</h1>
+        <p class="subtitle">Ash Ketchum receives the Trainer's Trophy</p>
+
+        <!-- Award ceremony -->
+        <div class="ceremony">
+          <div class="ceremony-actor">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Ash's Pikachu" class="ceremony-img bob"/>
+            <div class="ceremony-label">ASH KETCHUM</div>
+          </div>
+          <div class="ceremony-trophy">🏆</div>
+          <div class="ceremony-actor">
+            <div class="ceremony-img-emoji">👨‍⚖️</div>
+            <div class="ceremony-label">PROFESSOR OAK</div>
+          </div>
+        </div>
+        <p class="ceremony-caption">
+          "Ash, for catching every milestone in Anshul's career — you are this region's true champion!"
+        </p>
+
+        <!-- Honors grid -->
+        <h2 class="section-heading">🏅 NOTABLE HONORS &amp; ACHIEVEMENTS</h2>
+        <div class="honors-grid" id="honorsGrid"></div>
+
+        <!-- Pikachu Evolution -->
+        <h2 class="section-heading">⚡ EVOLUTION CHAMBER</h2>
+        <p class="evo-instr">Tap the <b>Thunder Stone</b> to evolve Pikachu and unlock the final form!</p>
+        <div class="evolution-stage">
+          <img id="evoSprite" class="evo-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu"/>
+          <button id="thunderStoneBtn" class="thunder-stone" title="Use Thunder Stone">
+            <span class="stone-orb"><span class="bolt">⚡</span></span>
+          </button>
+        </div>
+        <div class="evo-label" id="evoLabel">PIKACHU (Lv. ?) — ready to evolve!</div>
+
+        <div class="cta-row" style="margin-top: 30px;">
+          <a class="pixel-btn" href="resume.pdf" target="_blank">📄 OPEN FULL RESUME (PDF)</a>
+          <button id="replayBtn" class="pixel-btn ghost">↻ PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
