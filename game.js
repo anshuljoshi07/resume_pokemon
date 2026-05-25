@@ -4,6 +4,10 @@
 
 const SPRITE = id =>
   `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const ANI_SPRITE = name =>
+  `https://play.pokemonshowdown.com/sprites/ani/${name.toLowerCase()}.gif`;
+const ANI_BACK = name =>
+  `https://play.pokemonshowdown.com/sprites/ani-back/${name.toLowerCase()}.gif`;
 
 /* ============================================================
    AUDIO — Pokémon cries (Showdown CDN) + synthesized pokéball SFX
@@ -138,6 +142,7 @@ const ROUTES = [
     route: "ROUTE 1 — UIUC SCHOLAR'S TOWER (PRESENT)",
     intro: "A legendary MEWTWO materializes from a swirl of psychic energy — Anshul's Master's pursuit!",
     pokemon: { name: "MEWTWO", num: "#150", id: 150, type: "🌀 Psychic", hp: 160, badge: "🎓" },
+    theme: { sky: "linear-gradient(180deg, #2c1e5e 0%, #5b3a9e 100%)", ground: "linear-gradient(180deg, #4a2f8b 0%, #2a1a4e 100%)", tint: "rgba(170,140,255,.15)" },
     experience: {
       role: "Master of Computer Science (MCS)",
       company: "University of Illinois Urbana-Champaign (UIUC)",
@@ -154,6 +159,7 @@ const ROUTES = [
     route: "ROUTE 2 — AMEX SKY CITADEL (PRESENT)",
     intro: "A mythical MEW floats into view — Anshul's current SWE 2 role on Conversational AI!",
     pokemon: { name: "MEW", num: "#151", id: 151, type: "🌸 Psychic", hp: 130, badge: "🎤" },
+    theme: { sky: "linear-gradient(180deg, #ffb1d8 0%, #6a82c8 100%)", ground: "linear-gradient(180deg, #4a5a90 0%, #2a3358 100%)", tint: "rgba(255,180,220,.12)" },
     experience: {
       role: "Software Engineer 2 (SWE 2) — Conversational AI",
       company: "American Express",
@@ -170,6 +176,7 @@ const ROUTES = [
     route: "ROUTE 3 — AMEX VOLCANIC RIDGE",
     intro: "A wild CHARIZARD bursts from the corporate skyline — Anshul's SWE 1 Conversational AI era!",
     pokemon: { name: "CHARIZARD", num: "#006", id: 6, type: "🔥 Fire / Flying", hp: 120, badge: "🔥" },
+    theme: { sky: "linear-gradient(180deg, #ff7b29 0%, #c0341a 100%)", ground: "linear-gradient(180deg, #6e2b1a 0%, #3a1408 100%)", tint: "rgba(255,140,40,.18)" },
     experience: {
       role: "Software Engineer 1 (SWE 1) — Conversational AI",
       company: "American Express",
@@ -187,6 +194,7 @@ const ROUTES = [
     route: "ROUTE 4 — AMEX PSYCHIC LAB",
     intro: "A wild ALAKAZAM appears, surrounded by tweet streams — Anshul's SWE Intern data-science era!",
     pokemon: { name: "ALAKAZAM", num: "#065", id: 65, type: "🔮 Psychic", hp: 100, badge: "💼" },
+    theme: { sky: "linear-gradient(180deg, #0a3d4a 0%, #134e6f 100%)", ground: "linear-gradient(180deg, #0d2a36 0%, #06181f 100%)", tint: "rgba(80,220,255,.12)" },
     experience: {
       role: "Software Engineering Intern",
       company: "American Express",
@@ -204,6 +212,7 @@ const ROUTES = [
     route: "ROUTE 5 — PRJ CARE FOUNDATION (NURSE JOY'S CENTER)",
     intro: "Ash meets DOCTOR MAY at the Pokémon Center. She summons a strong BLASTOISE — Anshul's NGO journey!",
     pokemon: { name: "BLASTOISE", num: "#009", id: 9, type: "💧 Water", hp: 95, badge: "💖" },
+    theme: { sky: "linear-gradient(180deg, #ffd1a8 0%, #ff9d6e 100%)", ground: "linear-gradient(180deg, #c97a4e 0%, #6e3a20 100%)", tint: "rgba(255,200,160,.15)" },
     experience: {
       role: "Co-Founder",
       company: "PRJ Care Foundation · Self-employed",
@@ -222,6 +231,7 @@ const ROUTES = [
     route: "ROUTE 6 — SEREKO CELADON BOUTIQUE",
     intro: "A wild BULBASAUR emerges from a garden of new launches — Anshul's go-to-market consulting era!",
     pokemon: { name: "BULBASAUR", num: "#001", id: 1, type: "🌿 Grass / Poison", hp: 80, badge: "🎀" },
+    theme: { sky: "linear-gradient(180deg, #ffd6e8 0%, #ffb7d5 100%)", ground: "linear-gradient(180deg, #7ed957 0%, #3f8f2a 100%)", tint: "rgba(255,200,225,.2)" },
     experience: {
       role: "Technical Advisor & Business Development Analyst",
       company: "SEREKO Skincare — India's First Psychodermatology Brand",
@@ -238,6 +248,7 @@ const ROUTES = [
     route: "ROUTE 7 — RESEARCH SAFFRON LIBRARY",
     intro: "A gentle CHANSEY appears, cradling stacks of published papers — Anshul's IEEE research!",
     pokemon: { name: "CHANSEY", num: "#113", id: 113, type: "📜 Normal", hp: 70, badge: "📜" },
+    theme: { sky: "linear-gradient(180deg, #f5e9c8 0%, #d4b878 100%)", ground: "linear-gradient(180deg, #8a6a3d 0%, #4a361e 100%)", tint: "rgba(220,180,120,.15)" },
     experience: {
       role: "Research Publications (IEEE)",
       company: "IEEE Conferences",
@@ -254,6 +265,7 @@ const ROUTES = [
     route: "ROUTE 8 — DTU PALLET TOWN (THE ORIGIN)",
     intro: "Where it all began — a wild JIGGLYPUFF appears, full of potential! This is Anshul's bachelor's journey.",
     pokemon: { name: "JIGGLYPUFF", num: "#039", id: 39, type: "🎵 Normal / Fairy", hp: 60, badge: "🎓" },
+    theme: { sky: "linear-gradient(180deg, #b6dcff 0%, #6fb1f0 100%)", ground: "linear-gradient(180deg, #58c452 0%, #2e8b3d 100%)", tint: "rgba(180,220,255,.15)" },
     experience: {
       role: "Bachelor of Technology (B.Tech), Computer Science & Engineering — and DTU Research Fellow",
       company: "Delhi Technological University (DTU) — New Delhi, India",
@@ -363,8 +375,19 @@ function loadRoute(idx) {
 
   $('routeBanner').textContent = r.route;
   $('enemyName').textContent = r.pokemon.name;
-  $('enemySprite').src = SPRITE(r.pokemon.id);
-  $('enemySprite').classList.remove('captured');
+  // Animated wild-Pokémon GIF (Showdown). Fallback to PokeAPI artwork on error.
+  const enemy = $('enemySprite');
+  enemy.src = ANI_SPRITE(r.pokemon.name);
+  enemy.onerror = () => { enemy.onerror = null; enemy.src = SPRITE(r.pokemon.id); };
+  enemy.classList.remove('captured');
+
+  // Apply per-route battle theme via CSS variables.
+  const scene = document.querySelector('.battle-scene');
+  if (r.theme) {
+    scene.style.setProperty('--scene-sky', r.theme.sky);
+    scene.style.setProperty('--scene-ground', r.theme.ground);
+    scene.style.setProperty('--scene-tint', r.theme.tint || 'transparent');
+  }
   $('enemyHpFill').style.width = '100%';
   $('enemyHpFill').style.background = 'var(--hp-green)';
   $('enemyHpText').textContent = `${r.pokemon.hp}/${r.pokemon.hp}`;
