@@ -41,7 +41,7 @@
       <div class="hud-right">
         <span>POKÉDEX: <span id="caughtCount">0</span>/<span id="totalCount">9</span></span>
         <button id="pokedexBtn" class="pixel-btn small">POKÉDEX</button>
-        <a id="resumeBtn" class="pixel-btn small ghost" href="resume.pdf" target="_blank" title="Open Anshul's resume PDF">📄 RESUME</a>
+        <button id="resumeBtn" class="pixel-btn small ghost" title="Open one of Anshul's résumés">📄 RESUMÉS ▾</button>
         <a id="contactBtn" class="pixel-btn small" href="mailto:anshuljoshipratik@gmail.com?subject=Caught%20you%20on%20your%20Pok%C3%A9mon%20resume!" title="Email Anshul">✉ CONTACT HIM</a>
         <button id="muteBtn" class="pixel-btn small ghost" title="Toggle sound">🔊</button>
       </div>
@@ -121,8 +121,19 @@
       </div>
     </div>
 
-    <!-- Pokédex Modal with resume CTA -->
-    <div id="resumeNote" class="hidden"></div>
+    <!-- Résumé Picker Modal -->
+    <div id="resumePickerModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span class="caught-tag">📕 PICK A RÉSUMÉ</span>
+          <button id="closeResumePicker" class="pixel-btn small ghost">CLOSE ✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="resume-subhead">Choose the version tailored for the role you're hiring for. Each opens in a new tab.</p>
+          <div class="resume-list" id="resumeList"></div>
+        </div>
+      </div>
+    </div>
     <div id="pokedexModal" class="modal hidden">
       <div class="modal-card pokedex-card">
         <div class="modal-header">
@@ -187,7 +198,7 @@
         <div class="evo-label" id="evoLabel">PIKACHU (Lv. ?) — ready to evolve!</div>
 
         <div class="cta-row" style="margin-top: 30px;">
-          <a class="pixel-btn" href="resume.pdf" target="_blank">📄 OPEN FULL RESUME (PDF)</a>
+          <button id="hallOpenResumes" class="pixel-btn">📄 PICK A RÉSUMÉ</button>
           <button id="replayBtn" class="pixel-btn ghost">↻ PLAY AGAIN</button>
         </div>
       </div>

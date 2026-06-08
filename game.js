@@ -301,6 +301,52 @@ const screens = {
 /* ============================================================
    HONORS & ACHIEVEMENTS
    ============================================================ */
+/* Multiple résumés — labels derived from filenames. */
+const RESUMES = [
+  {
+    icon: "📄",
+    title: "Full Résumé · One-pager + Summary",
+    desc: "The full one-page CV with an executive summary up top — best for recruiters skimming quickly.",
+    file: "resumes/full-resume-one-pager-with-summary.pdf"
+  },
+  {
+    icon: "📃",
+    title: "Full Résumé · One-pager",
+    desc: "Clean one-page version without the summary — for ATS / form uploads.",
+    file: "resumes/full-resume-one-pager.pdf"
+  },
+  {
+    icon: "📑",
+    title: "Full Résumé · Two-pager",
+    desc: "Extended two-page version with more detail on every role and project.",
+    file: "resumes/full-resume-two-pager.pdf"
+  },
+  {
+    icon: "🏫",
+    title: "On-campus Jobs · UIUC",
+    desc: "Tailored for UIUC on-campus roles (front-desk, admin, library, etc.).",
+    file: "resumes/oncampus-jobs.pdf"
+  },
+  {
+    icon: "🔬",
+    title: "Research Assistant (RA) · UIUC",
+    desc: "Optimized for UIUC research assistantships — research, publications, and methods up top.",
+    file: "resumes/ra-jobs.pdf"
+  },
+  {
+    icon: "👨‍🏫",
+    title: "Teaching Assistant (TA) · UIUC",
+    desc: "Tailored for UIUC TA roles — coursework, mentoring, and teaching experience emphasized.",
+    file: "resumes/ta-jobs.pdf"
+  },
+  {
+    icon: "🚀",
+    title: "Startups / Non-tech · UIUC",
+    desc: "For startup roles or non-technical opportunities — focuses on NGO founding, GTM, and product work.",
+    file: "resumes/startups-non-tech.pdf"
+  }
+];
+
 /* Honors & Achievements — exact items from Anshul's resume. */
 const HONORS = [
   { icon: "🧮", title: "GRE", body: "170/170 Quantitative (96+ percentile) · 155/170 Verbal." },
@@ -336,6 +382,7 @@ function init() {
   $('replayBtn').addEventListener('click', () => { Audio_.playClick(); location.reload(); });
   $('toHonorsBtn').addEventListener('click', () => { Audio_.playClick(); showHonors(); });
   $('thunderStoneBtn').addEventListener('click', evolvePikachu);
+  $('hallOpenResumes').addEventListener('click', () => { Audio_.playClick(); openResumePicker(); });
 
   // Sound toggle
   $('muteBtn').addEventListener('click', () => {
@@ -343,21 +390,43 @@ function init() {
     $('muteBtn').textContent = muted ? '🔇' : '🔊';
   });
 
-  // Resume link click sfx
-  $('resumeBtn').addEventListener('click', () => Audio_.playClick());
+  // Résumé picker
+  $('resumeBtn').addEventListener('click', () => { Audio_.playClick(); openResumePicker(); });
+  $('closeResumePicker').addEventListener('click', () => { Audio_.playClick(); $('resumePickerModal').classList.add('hidden'); });
 
-  // Add resume CTA inside Pokédex modal
+  // Pokédex modal footer — link to the résumé picker (multiple versions).
   const dex = document.querySelector('#pokedexModal .modal-card');
   if (dex && !document.getElementById('dexResumeBar')) {
     const bar = document.createElement('div');
     bar.id = 'dexResumeBar';
     bar.style.cssText = 'padding:14px 18px;border-top:4px solid var(--border);background:#f8f8f8;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;';
     bar.innerHTML = `
-      <span style="font-size:18px;color:#333;">📕 Full résumé attached — view the complete Pokédex entry.</span>
-      <a href="resume.pdf" target="_blank" class="pixel-btn small">📄 OPEN RESUME PDF</a>
+      <span style="font-size:18px;color:#333;">📕 ${RESUMES.length} résumés attached — pick the right one for your role.</span>
+      <button id="dexOpenResumes" class="pixel-btn small">📄 PICK A RÉSUMÉ</button>
     `;
     dex.appendChild(bar);
+    document.getElementById('dexOpenResumes').addEventListener('click', () => {
+      Audio_.playClick();
+      $('pokedexModal').classList.add('hidden');
+      openResumePicker();
+    });
   }
+}
+
+function openResumePicker() {
+  const list = $('resumeList');
+  list.innerHTML = RESUMES.map(r => `
+    <div class="resume-card">
+      <div class="resume-icon">${r.icon}</div>
+      <div class="resume-title">${r.title}</div>
+      <div class="resume-desc">${r.desc}</div>
+      <div class="resume-actions">
+        <a class="pixel-btn small" href="${r.file}" target="_blank" rel="noopener">OPEN ↗</a>
+        <a class="pixel-btn small ghost" href="${r.file}" download>DOWNLOAD ↓</a>
+      </div>
+    </div>
+  `).join('');
+  $('resumePickerModal').classList.remove('hidden');
 }
 
 function startAdventure() {

@@ -530,6 +530,55 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: bold;
 }
 
+/* ---------- Résumé picker ---------- */
+.resume-subhead {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 16px;
+}
+.resume-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.resume-card {
+  background: #f8f8f8;
+  border: 3px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 3px 0 var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform .15s;
+}
+.resume-card:hover { transform: translateY(-2px); }
+.resume-card .resume-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+.resume-card .resume-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--accent-2);
+  letter-spacing: .5px;
+  line-height: 1.4;
+}
+.resume-card .resume-desc {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.35;
+}
+.resume-card .resume-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.resume-card a.pixel-btn {
+  font-size: 9px;
+  padding: 6px 10px;
+}
+
 /* ---------- Pokédex grid ---------- */
 .pokedex-card { width: min(900px, 100%); }
 .pokedex-grid {
